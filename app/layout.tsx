@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import { Inter, Manrope } from 'next/font/google';
 import './globals.css';
 import SmoothScrollProvider from '@/components/SmoothScrollProvider';
@@ -157,6 +158,13 @@ export default function RootLayout({
         <link rel="shortcut icon" href="/images/logo.svg" />
         <link rel="apple-touch-icon" href="/images/logo.svg" />
         <meta name="theme-color" content="#063B70" />
+        <Script async src="https://www.googletagmanager.com/gtag/js?id=G-K38CQNK6RN" />
+        <Script id="ga-gtag">
+          {`window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', 'G-K38CQNK6RN');`}
+        </Script>
       </head>
       <body suppressHydrationWarning className="bg-paper font-body text-text antialiased">
         <script
